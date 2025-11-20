@@ -1,0 +1,263 @@
+\documentclass[12pt,a4paper]{book}
+%\usepackage[latin5]{inputenc}
+\usepackage{amsmath}
+\usepackage{amsfonts}
+\usepackage{amssymb}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\usepackage{lmodern}
+\usepackage[left=2cm,right=2cm,top=2cm,bottom=2cm]{geometry}
+\title{Examen Théorie}
+\author{Takpaa Wella Gilbert}
+\begin{document}
+\maketitle
+\begin{center}
+\textbf{1 Introduction a Node.Js }
+\end{center}
+
+	1 - NodeJs est un environnement de développement JavaScript utiliser pour écrire du code Js coté serveur. NodeJs est basé sur l'event loop. Son rôle principale est la création des API Rest et sa capaciter de gérer plusieurs connexions a la fois\\
+	
+	2 - un moteur V8 est un moteur de chrome qui traduit le code JavaScript en code machine afin que les ordinateurs puissent le comprendre. Il est important pour le fonctionnement de NodeJs car c'est lui qui permet a ce qu'on ai du Js coter serveur. NodeJs utilise les boucle d'evenement et ces boucles d'evenement sont prit en charge par le moteur V8. \\
+	
+	3 - la différence est que le Js coter serveur est exécuter sur le serveur et utiliser pour cree des aplications, Api tandis que Js coter client est exécuter dans le navigateur.\\
+	
+	Exemple:\\
+	
+		*Serveur:\\
+			- Api pour la gestion d'utilisateur\\
+			- Envoi d'e-mails avec Node.js\\
+			
+		*Client:\\
+			- Ameliorer des formulaires\\
+			- Calculatrice simple dans le navigateur\\
+			
+	4 - l'event loop est une boucle d'evenement de node qui permet de traiter des taches. Les tacher sont stocker dans une pile en attente puis enrouler par la boucle d'evenement pour etre mis dans une autre pile qui va qui traite ces tache au meme moment. la tache qui fini d'etre traiter est retourner a son envoyeur. Donc si dans la bile de traitement, le traitement de la tache T1 commence avant la tache T2 et que T2 fini avant T1 alors T2 sera retourner avant T1.
+	
+\begin{center}
+\textbf{2 Modules et Gestion des Dependances}
+\end{center}
+
+	1 - en NodeJs un module est un ensemble d'instructions organisee dans un fichier pour etre reutilisable, exportable, et importable.\\
+	les principales difference entre ces deux modules est que CommonJS utiliser \textbf{required} pour importer des modules tandis que ES6 utilise \textbf{import}, CommonJS ne peut qu'utiliser que des fonction, simple tandis que ES6 peut utiliser des fonctions flechee, avec CommonJS la declaration de variable ce fait avec \textbf{var} tandis que avec ES6 on a aussi \textbf{let}, \textbf{const} .....\\
+	
+2 pour cree un module soit on exporte des elements du fichier pour etre accessible par les autre ou on renomme le fichier en extension \textbf{mjs}.\\
+
+	pour exporter, on cree d'abord le fichier puis on definit nos fonction a exporter ensuite on utilise \textbf{module.exports} pour exporter les fonctions ou/et variables.\\
+	Pour importer on doit aussi avoir le fichier dans lequel impoter puis on utilise \textbf{required} pour impoter les fonctions ou variables exporter dans un autre fichier.\\
+	
+	3 - NPM est est un gestionnare de paquets de javaScript. Dans un projet nodeJs il permet d'installer les paquets necessaire a ce projet.\\
+	
+	Les dépendances locales sont installées dans le dossier node\_modules de du projet. Elles sont spécifiquement utilisées par le projet et ne sont pas accessibles à d'autres projets. Les dépendances globales sont installées de manière centralisée sur la  machine, et elles peuvent être utilisées dans n'importe quel projet ou répertoire, indépendamment du projet en cours.\\
+	
+\begin{center}
+\textbf{3 Gestion des Apis et Routage}
+\end{center}
+
+	1 - Une API REST  est un style d'architecture pour les services web qui permet de communiquer avec un serveur via des requêtes HTTP. Elle est frequemment utiliser par NodeJs car elle facilite de développement avec Express.js, l'intégration avec des bases de données, les API REST échangent souvent des données en JSON, un format léger et facile à manipuler. Comme Node.js est basé sur JavaScript, il est particulièrement adapté à la manipulation de JSON.\\
+	
+	2 - * Get: est utilisée pour récupérer des données à partir du serveur.\\
+	
+	Exemple:\\
+		GET /users\\
+		GET /users/1\\
+		
+	* Post: est utilisée pour créer de nouvelles ressources sur le serveur\\
+	
+	Exemple:\\
+		\begin{verbatim}
+			POST /users
+
+            {
+                 "nom": "gilbert"
+            }
+
+		\end{verbatim}
+		
+		\begin{verbatim}
+		POST /articles
+
+			{
+  				"chanson": "talakaka",
+  				
+			}
+		\end{verbatim}
+		
+	*Put: est utilisée pour mettre à jour une ressource existante\\
+	
+	Exemple:
+	
+\begin{verbatim}
+           PUT /articles/1
+
+           {
+                 "chanson": "tobis",
+           }
+\end{verbatim}
+
+\begin{verbatim}
+           PUT /users/1
+
+           {
+                 "name": "Alice Updated"
+           }
+\end{verbatim}
+
+	* Delete: est utilisée pour supprimer une ressource du serveur.\\
+	
+	Exemple:\\
+			-DELETE /users/1\\
+			-DELETE /articles/1\\
+	
+	
+	
+	3 - Dans Express.js, un middleware est une fonction qui a accès à l'objet requête (req), à l'objet réponse (res), et à une fonction next dans le cycle de traitement des requêtes.
+
+\begin{verbatim}
+function middleware(req, res, next)=>{
+
+    const token=req.headers["authorization"]?.split(" ")[1];
+
+    jwt.verify(token, process.env.JWT_SECRET, (err, user) => {
+        
+        if (err){
+
+            return res.status(403).json({ message: "Token invalide" });
+
+        }
+
+        return next();
+
+    });
+
+    return next();
+    
+}
+\end{verbatim}
+
+
+\begin{center}
+\textbf{4 Asynchronisme et gestion des promesses}
+\end{center}
+
+	1 - Une fonction synchrone exécute les instructions de manière ordonner, une par une. Chaque instruction attend que la précédente soit terminée avant de s'exécuter tandis qu'une fonction asynchrone permet d'exécuter une opération sans bloquer le reste du programme.\\
+	
+	Exemple synchrone: si  on prend l'exemple d'une file d'attente au guichet d'une banque.
+
+Le premier client arrive et commence à parler au guichetier.Le guichetier s'occupe de ce client jusqu'à ce que son problème soit entièrement résolu.Une fois que le premier client est parti, le guichetier appelle le client suivant, et ainsi de suite.\\
+
+	Exemple Asynchrone: si  on prend l'exemple d'une cafétéria avec plusieurs serveurs.
+
+Vous commandez un café, et le serveur note votre commande.
+Pendant que votre café est préparé en cuisine, le serveur passe à la commande du client suivant.
+Une fois que votre café est prêt, le serveur vous l’apporte, sans bloquer la file des autres clients.
+	 
+	 2 - Une promesse est un objet retourner par une fonction asynchrone.\\
+	 
+	 Les etats:\\
+	 *En attente: La promesse est en cours d'exécution\\
+	 
+	 * Resolue:  L'opération asynchrone s'est terminée avec succès, et la promesse a un résultat .\\
+	 *Rejetée:  L'opération asynchrone a échoué, et la promesse a un motif d'échec.\\
+	 
+	 3 - async : Utilisé pour déclarer une fonction asynchrone. Une fonction marquée avec async retourne toujours une promesse. Cela permet d’utiliser await à l'intérieur de cette fonction.\\
+	 await : Utilisé uniquement dans une fonction async pour attendre la résolution d'une promesse. await met la fonction en pause jusqu'à ce que la promesse soit résolue ou rejetée, ce qui permet d'écrire du code asynchrone de manière séquentielle.\\
+	 
+	 Les promesses sont gérées avec .then() et .catch(), ce qui peut entraîner des structures imbriquées, surtout avec plusieurs promesses. async et await simplifient ce flux de manière linéaire, ce qui rend le code plus lisible et plus facile à comprendre, notamment pour les opérations en série.\\
+	 
+	 Exemple:
+	 
+	\begin{verbatim}
+async function lireFichier () {
+    
+    const fichier= await fs.open('db.json'); // attend de le traitement de cette operation soit termine
+
+    let lire=await fichier.readFile({
+        encoding: "utf-8"
+    })  // attend de le traitement de cette operation soit termine
+
+    lire=await JSON.parse(lire);
+
+    res.json(lire)
+
+    console.log(lire);
+    
+
+    fichier.close()
+
+})
+	\end{verbatim}
+	 
+	 
+	\begin{center}
+	\textbf{5 Objet Proxy en javaScript}
+\end{center}	
+
+	1 - un Proxy est un objet spécial qui permet de contrôler les interactions avec un autre objet ou une fonction. Les proxys interceptent et personnalisent les opérations effectuées sur cet objet cible.\\
+	
+	2 -  Un handler est un objet qui contient une série de méthodes appelées traps. Ces traps définissent comment le proxy intercepte des opérations spécifiques sur l'objet cible. \\
+	
+	3 - 
+	
+\begin{verbatim}
+
+    const objet= Proxy(user, {
+
+        set( user, prop, new_value){
+
+            if (typeof rules[prop]=="object"){
+
+                const rule_validator=rules[prop]
+
+                if (rule_validator.validator(new_value)){
+
+                    return Reflect.set(user, prop, new_value);
+                    
+                }
+
+                throw new Error(rule_validator.message);
+
+            }
+
+            throw new Error("Proprieter invalide")
+
+        }
+        
+    })
+\end{verbatim}
+
+	4 - les cas courant d'utilisation sont lors de la cree ou de la modification des donnee, on les utilises pour contrôler ces données
+			
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+\end{document}
